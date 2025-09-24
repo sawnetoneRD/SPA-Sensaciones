@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa de Sensaciones</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&display=swap');
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #F8F4E3;
+        }
+        .bg-gradient-romantic {
+            background-image: linear-gradient(135deg, #FFC0CB 0%, #a30606 100%);
+        }
+        .card {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .icon {
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+        .transition-max-height {
+            transition: max-height 0.5s ease-in-out;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <audio id="bg-music" src="Earned It.mp3" autoplay loop></audio>
+
+<div class="card bg-white rounded-3xl p-8 max-w-lg w-full text-center">
+    
+    <!-- Header -->
+    <div class="flex flex-col items-center mb-6">
+        <div class="bg-gradient-romantic w-16 h-16 rounded-full flex items-center justify-center mb-4 icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+        </div>
+        <h1 class="text-4xl font-bold text-gray-800">Spa de Sensaciones</h1>
+        <p class="text-xl text-gray-500 mt-2">Edición Limitada</p>
+    </div>
+
+    <!-- Description -->
+    <p class="text-gray-600 mb-8 px-4 leading-relaxed">Válido para una experiencia completa de relajación y conexión, solo para ti.</p>
+
+    <!-- Services Section -->
+    <div class="space-y-4 text-left">
+        <div class="bg-pink-50 p-4 rounded-xl cursor-pointer transition-transform duration-300 hover:scale-105" onclick="toggleSection('masaje')">
+            <h2 class="font-bold text-lg flex items-center">
+                <span class="mr-2 text-pink-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </span>
+                Masaje Especial
+            </h2>
+            <div id="masaje" class="transition-max-height max-h-0">
+                <p class="text-gray-600 mt-2 pl-8">Masaje con aceites aromáticos para todo el cuerpo, seguido de una sesión de caricias y mimos.</p>
+            </div>
+        </div>
+
+        <div class="bg-pink-50 p-4 rounded-xl cursor-pointer transition-transform duration-300 hover:scale-105" onclick="toggleSection('besos')">
+            <h2 class="font-bold text-lg flex items-center">
+                <span class="mr-2 text-pink-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                </span>
+                Aperitivo de Besos
+            </h2>
+            <div id="besos" class="transition-max-height max-h-0">
+                <p class="text-gray-600 mt-2 pl-8">Un momento de besos dulces y suaves para prepararnos para la velada.</p>
+            </div>
+        </div>
+
+        <div class="bg-pink-50 p-4 rounded-xl cursor-pointer transition-transform duration-300 hover:scale-105" onclick="toggleSection('pasion')">
+            <h2 class="font-bold text-lg flex items-center">
+                <span class="mr-2 text-pink-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.5 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.5-3-9s1.343-9 3-9m-9 9h18" />
+                    </svg>
+                </span>
+                Plato Principal de Pasión
+            </h2>
+            <div id="pasion" class="transition-max-height max-h-0">
+                <p class="text-gray-600 mt-2 pl-8">Un encuentro íntimo y apasionado, sin prisas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8">
+        <p class="text-sm text-gray-500 mb-2">Anotación Importante:</p>
+        <p class="text-gray-700 italic">"Este cupón no es canjeable por dinero, pero su valor en amor es infinito."</p>
+        <p class="text-sm text-gray-400 mt-4">"La vida es un viaje, y el amor es lo que hace que ese viaje valga la pena."</p>
+    </div>
+
+</div>
+
+<script>
+    function toggleSection(id) {
+        const element = document.getElementById(id);
+        const maxHeight = element.scrollHeight + 'px'; // Get the full height of the content
+        
+        if (element.style.maxHeight === maxHeight) {
+            element.style.maxHeight = '0';
+        } else {
+            element.style.maxHeight = maxHeight;
+        }
+    }
+
+    // Música de fondo: intenta reproducir automáticamente y, si es bloqueado,
+    // la iniciará con el primer clic/toque del usuario.
+    document.addEventListener('DOMContentLoaded', function () {
+        const audio = document.getElementById('bg-music');
+        if (!audio) return;
+        audio.volume = 0.5; // volumen moderado
+
+        const tryPlay = () => {
+            audio.play().catch(() => { /* Ignorar errores de autoplay */ });
+        };
+
+        // Intento inicial (puede ser bloqueado por la política de autoplay)
+        tryPlay();
+
+        // Primer interacción del usuario habilita la reproducción si fue bloqueada
+        window.addEventListener('click', tryPlay, { once: true });
+        window.addEventListener('touchstart', tryPlay, { once: true });
+    });
+</script>
+
+</body>
+</html>
